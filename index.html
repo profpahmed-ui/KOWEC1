@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAHAMA OPTICAL WORKS & EYE CARE - Admin Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a3a5f;
+            --secondary: #2c5f8a;
+            --accent: #4d9de0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        .login-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-header p {
+            color: #6c757d;
+        }
+        
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(77, 157, 224, 0.2);
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #3a86c9;
+        }
+        
+        /* Dashboard */
+        .sidebar {
+            width: 250px;
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem 0;
+            transition: all 0.3s;
+        }
+        
+        .logo {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo h2 {
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            padding: 1rem 0;
+        }
+        
+        .nav-item {
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-item i {
+            width: 24px;
+            text-align: center;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-info span {
+            font-weight: 600;
+        }
+        
+        .logout-btn {
+            background: var(--danger);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .bg-patients { background: rgba(77, 157, 224, 0.15); color: var(--accent); }
+        .bg-sales { background: rgba(40, 167, 69, 0.15); color: var(--success); }
+        .bg-income { background: rgba(255, 193, 7, 0.15); color: var(--warning); }
+        .bg-reports { background: rgba(220, 53, 69, 0.15); color: var(--danger); }
+        
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-footer {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: none;
+        }
+        
+        .form-container.active {
+            display: block;
+        }
+        
+        .form-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-header h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+            }
+            
+            .nav-item {
+                flex: 1 0 30%;
+                justify-content: center;
+                padding: 0.8rem 0.5rem;
+                margin: 0.2rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <div class="login-header">
+                <h1><i class="fas fa-eye"></i> KAHAMA OPTICAL WORKS & EYE CARE</h1>
+                <p>Admin Portal - Secure Access</p>
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn">Login to Admin Portal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="container" id="dashboard" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-eye"></i> KAHAMA OPTICAL</h2>
+            </div>
+            <div class="nav-links">
+                <div class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-page="patients">
+                    <i class="fas fa-user-injured"></i>
+                    <span>Patients</span>
+                </div>
+                <div class="nav-item" data-page="income">
+                    <i class="fas fa-wallet"></i>
+                    <span>Income</span>
+                </div>
+                <div class="nav-item" data-page="sales">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Sales</span>
+                </div>
+                <div class="nav-item" data-page="purchases">
+                    <i class="fas fa-boxes"></i>
+                    <span>Purchases</span>
+                </div>
+                <div class="nav-item" data-page="invoices">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Invoices</span>
+                </div>
+                <div class="nav-item" data-page="prescriptions">
+                    <i class="fas fa-prescription"></i>
+                    <span>Prescriptions</span>
+                </div>
+                <div class="nav-item" data-page="reports">
+                    <i class="fas fa-file-medical"></i>
+                    <span>Medical Reports</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Admin Dashboard</h1>
+                <div class="user-info">
+                    <span>Admin User</span>
+                    <button class="logout-btn" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Overview -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Total Patients</div>
+                        <div class="card-icon bg-patients">
+                            <i class="fas fa-user-injured"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalPatients">142</div>
+                    <div class="card-footer">+12 this month</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Total Sales</div>
+                        <div class="card-icon bg-sales">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalSales">$24,580</div>
+                    <div class="card-footer">+18% from last month</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Monthly Income</div>
+                        <div class="card-icon bg-income">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="monthlyIncome">$18,750</div>
+                    <div class="card-footer">+5% from last month</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Medical Reports</div>
+                        <div class="card-icon bg-reports">
+                            <i class="fas fa-file-medical"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="medicalReports">87</div>
+                    <div class="card-footer">+8 this week</div>
+                </div>
+            </div>
+
+            <!-- Forms -->
+            <!-- Patients Form -->
+            <div class="form-container" id="patientsForm">
+                <div class="form-header">
+                    <h2>Add New Patient</h2>
+                </div>
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="patientName">Full Name</label>
+                            <input type="text" id="patientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientPhone">Phone Number</label>
+                            <input type="tel" id="patientPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientEmail">Email</label>
+                            <input type="email" id="patientEmail">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientDOB">Date of Birth</label>
+                            <input type="date" id="patientDOB" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientAddress">Address</label>
+                            <textarea id="patientAddress" rows="2"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientInsurance">Insurance Provider</label>
+                            <input type="text" id="patientInsurance">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Add Patient</button>
+                        <button type="button" class="btn btn-secondary" id="cancelPatient">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Income Form -->
+            <div class="form-container" id="incomeForm">
+                <div class="form-header">
+                    <h2>Record Income</h2>
+                </div>
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="incomeSource">Source</label>
+                            <select id="incomeSource" required>
+                                <option value="">Select source</option>
+                                <option value="consultation">Consultation</option>
+                                <option value="eyewear">Eyewear Sales</option>
+                                <option value="contact_lenses">Contact Lenses</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="incomeAmount">Amount ($)</label>
+                            <input type="number" id="incomeAmount" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="incomeDate">Date</label>
+                            <input type="date" id="incomeDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="incomeDescription">Description</label>
+                            <textarea id="incomeDescription" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Record Income</button>
+                        <button type="button" class="btn btn-secondary" id="cancelIncome">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Sales Form -->
+            <div class="form-container" id="salesForm">
+                <div class="form-header">
+                    <h2>Record Sale</h2>
+                </div>
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="salePatient">Patient</label>
+                            <select id="salePatient" required>
+                                <option value="">Select patient</option>
+                                <option value="1">John Doe</option>
+                                <option value="2">Jane Smith</option>
+                                <option value="3">Robert Johnson</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="saleProduct">Product</label>
+                            <input type="text" id="saleProduct" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="saleQuantity">Quantity</label>
+                            <input type="number" id="saleQuantity" min="1" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="salePrice">Price per Unit ($)</label>
+                            <input type="number" id="salePrice" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="saleDate">Date</label>
+                            <input type="date" id="saleDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="salePayment">Payment Method</label>
+                            <select id="salePayment" required>
+                                <option value="cash">Cash</option>
+                                <option value="credit">Credit Card</option>
+                                <option value="insurance">Insurance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Record Sale</button>
+                        <button type="button" class="btn btn-secondary" id="cancelSale">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Other forms would follow the same pattern -->
+            <!-- For brevity, only showing the first three forms -->
+        </div>
+    </div>
+
+    <script>
+        // Authentication
+        const adminCredentials = {
+            username: "admin",
+            password: "secure123"
+        };
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'flex';
+            } else {
+                alert('Invalid credentials! Please try again.');
+            }
+        });
+        
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('loginForm').reset();
+        });
+        
+        // Navigation
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all items
+                navItems.forEach(i => i.classList.remove('active'));
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // Hide all forms
+                document.querySelectorAll('.form-container').forEach(form => {
+                    form.classList.remove('active');
+                });
+                
+                // Show dashboard or specific form
+                const page = this.getAttribute('data-page');
+                if (page === 'dashboard') {
+                    document.querySelector('.header h1').textContent = 'Admin Dashboard';
+                } else {
+                    document.querySelector('.header h1').textContent = 
+                        page.charAt(0).toUpperCase() + page.slice(1);
+                    const formId = page + 'Form';
+                    document.getElementById(formId).classList.add('active');
+                }
+            });
+        });
+        
+        // Cancel buttons
+        document.getElementById('cancelPatient').addEventListener('click', function() {
+            document.getElementById('patientsForm').classList.remove('active');
+            document.querySelector('.nav-item[data-page="dashboard"]').click();
+        });
+        
+        document.getElementById('cancelIncome').addEventListener('click', function() {
+            document.getElementById('incomeForm').classList.remove('active');
+            document.querySelector('.nav-item[data-page="dashboard"]').click();
+        });
+        
+        document.getElementById('cancelSale').addEventListener('click', function() {
+            document.getElementById('salesForm').classList.remove('active');
+            document.querySelector('.nav-item[data-page="dashboard"]').click();
+        });
+        
+        // Form submissions (in a real app, these would send data to a server)
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Data saved successfully!');
+                this.reset();
+                document.querySelector('.nav-item[data-page="dashboard"]').click();
+            });
+        });
+    </script>
+</body>
+</html>
